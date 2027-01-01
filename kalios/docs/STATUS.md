@@ -13,7 +13,7 @@ VORTEX NX is the canonical project. **Experimental, no newly assembled canonical
 | Hardware | Wi-Fi, GPU, touch, charging, audio, Joy-Con, dock, thermal/fan, suspend, watchdog and clean shutdown not yet qualified |
 | Backend/API | read-only JSON API and versioned GTK status client implemented; device runtime pending |
 | Frontend | LineXinBar compiled in previous separate development; a read-only status application is now registered for the LineXinBar launcher; live Wayland and native panel integration pending |
-| Legacy TEST integration | Initial full assembly failed the reconstructed ext4 checksum; earlier build also reported filesystem counter inconsistencies. Do not flash either desktop artifact. The second attempt stopped on a persistent loop-device association. Offline ext4 assembly is being implemented. |
+| Legacy TEST integration | Corrected offline ext4 desktop TEST assembly passed: final filesystem check, 8 GiB reconstructed SHA256 and artifact upload. Only the corrected private artifact is eligible for spare-SD testing; earlier artifacts remain rejected. Physical boot and new per-module ABI/boot configuration gates remain pending. |
 
 Do not treat successful compilation, package inventory or filesystem assembly as a physical Switch boot. No production release or eMMC installation.
 
