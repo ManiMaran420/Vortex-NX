@@ -1,4 +1,6 @@
-# Experimental installation and recovery
+# L4S developer candidate — experimental installation and recovery
+
+For the January 1 legacy TEST archive (SWR-JAM, BusyBox), use [the Mariko TEST installation guide](MARIKO-INSTALL.md). This document describes the separate SWR-KALI candidate.
 
 No image or bootstack in this repo has been tested on hardware yet. This is a developer test procedure, not a consumer-ready install.
 
@@ -30,3 +32,4 @@ Collect diagnostics locally and redact hardware serial numbers, Wi-Fi credential
 Nothing in the build scripts writes physical block devices. Remove the new SD boot entry or replace the spare SD with the original to return to the prior boot setup. If you decide to use a shared SD later, back up the entire card and plan the layout first.
 
 The optional split-image packer creates `switchroot/install/l4t.00` and further pieces for Hekate. Only use the dedicated blank test microSD for the Hekate partition installer; it can overwrite a selected Linux partition. The packed image is not a validated release.
+

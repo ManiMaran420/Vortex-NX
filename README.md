@@ -1,42 +1,92 @@
 <div align="center">
   <img src="kalios/docs/branding/banner.svg" alt="VORTEX NX — Break the Boundaries." width="720">
+  <h1>VORTEX NX</h1>
+  <p><b>Native Kali Linux for Nintendo Switch V2 · Mariko / T210B01</b></p>
+  <p><a href="kalios/docs/MARIKO-INSTALL.md">Install TEST</a> · <a href="docs/index.html">Interactive desktop preview</a> · <a href="kalios/docs/STATUS.md">Development status</a> · <a href="kalios/docs/ROADMAP.md">Roadmap</a></p>
 </div>
 
-# VORTEX NX
+## About
 
-[Mariko TEST regression register and validation workflow](kalios/docs/MARIKO-REGRESSIONS.md)
+VORTEX NX is an independent experimental ARM64 Kali Linux port for the Nintendo Switch V2 (HAC-001(-01), Mariko). It combines a Switch-specific boot chain and matched board support with native networking, a read-only local status API and the preinstalled LineXinBar Wayland desktop. No XFCE is included in the TEST image.
 
-**BREAK THE BOUNDARIES.** Canonical native Kali Linux ARM64 engineering project for Nintendo Switch V2 (Mariko / T210B01). Vortex OS is the former project name, not a second operating system.
+| Component | Legacy TEST configuration |
+|---|---|
+| Hardware | Nintendo Switch V2 / Mariko / Tegra T210B01 |
+| Userspace | Native Kali ARM64 |
+| Boot | Hekate → ATF → U-Boot → kernel/DT → initramfs |
+| Kernel | Linux 4.9.140-l4t+; matched modules and firmware |
+| Init | BusyBox PID 1; supervised services |
+| Storage | SD FAT32 + ext4; 8 GiB root filesystem payload; root label SWR-JAM |
+| Networking | WPA2 Wi-Fi, wired DHCP, DNS and opt-in SSH |
+| Desktop | LineXinBar, seatd, D-Bus, PipeWire/WirePlumber |
+| API | vortex-status and GTK status viewer, read-only |
+| Release | TEST; physical hardware qualification pending |
 
-Independent experimental port: Kali userspace, Switch-specific Hekate/ATF/U-Boot/BSP, native services, Vortex local API and intended LineXinBar Wayland desktop. **Kali ARM64, no XFCE.** The legacy TEST reuses Switchroot boot components and isolated vendor libraries. Use a spare microSD only.
+## Interactive desktop experience
 
-[Engineering framework](kalios/docs/FRAMEWORK.md) · [Roadmap](kalios/docs/ROADMAP.md) · [Current status](kalios/docs/STATUS.md) · [Build guide](kalios/README.md) · [Hardware testing](kalios/docs/INSTALL.md) · [Attribution](kalios/docs/branding/NOTICE.md)
+The [interactive desktop concept](docs/index.html) is a self-contained HTML preview. Download this HTML file using GitHub's file download button and open it in a browser. Switch between Overview, Connectivity, Hardware, Terminal and About. Toggle simulated Wi-Fi/SSH and explore sample command output. The preview uses fictional values and cannot access or control real hardware. It illustrates the VORTEX NX experience; it is not an exact LineXinBar screenshot.
 
-Existing `kalios/` paths, `SWR-KALI` label and Hekate entry are intentionally retained until the complete boot chain is validated. Legacy Ubuntu scripts are upstream reference only. The previous working console, Linux4Switch kernel candidate and desktop build evidence are separate milestones, not proof of an integrated VORTEX NX boot. Do not flash a rootfs-only artifact.
+If the repository's GitHub Pages hosting is enabled, the same page can be served directly. See [website notes](docs/README.md).
 
-**A fork of [theofficialgman/l4t-image-buildscripts](https://github.com/theofficialgman/l4t-image-buildscripts). Thanks to theofficialgman, Switchroot, Linux4Switch, Kali Linux, OffSec, Hekate and every upstream contributor.**
+## Current TEST download
 
----
+The corrected private ARM64 image assembly passed on January 1, 2027.
 
-## Original upstream instructions (reference only)
+| Package | Evidence |
+|---|---|
+| VORTEX-NX-Mariko-LineXinBar-PARITY-TEST | 706 MB compressed; 8 GiB ext4 payload |
+| [Authorized download](https://github.com/ManiMaran420/Kali-Switch/actions/runs/53135978669/artifacts/18399519490) | Private GitHub Actions artifact; expires January 15, 2027 at 12:17 UTC |
+| [Assembly verification](https://github.com/ManiMaran420/Kali-Switch/actions/runs/53135978669) | PASS: dependency closure, D-Bus as kali, module ABI, installed-file readback, split SHA256 and archive |
+| [Component rebuild](https://github.com/ManiMaran420/Kali-Switch/actions/runs/53135691185) | ATF, U-Boot and kernel compiled separately; the image retains the earlier matched components |
 
-# l4t-image-buildscripts
+Private links require authorized GitHub access. No public binary release is offered here. Never use an expired or incomplete artifact, and never publish the generated password or restricted vendor files.
 
-This repo contains the buildscripts used to create Switchroot L4T Ubuntu Noble and Jammy images.
+## Installation
 
-There are two steps to creating the images. First you need a clean ubuntu rootfs. Ubuntu (GNOME) ARM64 images for the Raspberry Pi from Ubuntu are available and are used instead of creating a ubuntu rootfs from scratch. Kubuntu and Ubuntu-Unity ARM64 rootfs do not exist and must be created from scratch. Next you create a hekate installable `7z` image with the custom switchroot packages added to the rootfs. The following are instructions for running two scripts that automate these processes.
+**Use an already Hekate-capable Mariko V2 and a backed-up spare microSD.** Partitioning wipes the spare card. Do not select or write internal eMMC.
 
-To create a Kubuntu or Ubuntu-Unity rootfs from scratch run the following script:
-`sudo ./scripts/nv_build_samplefs.sh --abi aarch64 --distro ubuntu --flavor kubuntu-desktop --version noble`<br />
-the possible input for flavor is `kubuntu-desktop` and `ubuntu-unity-desktop` (noble only)<br />
-the possible input for version is `noble` and `jammy` <br />
-the script operates in the `output` folder of the root folder of this repo and that is where you will find the `tar.gz` rootfs when completed. Move that file into the `files/rootfs/noble` or `files/rootfs/jammy` for use in creating the `7z` image in the next step.
+1. Extract the downloaded outer ZIP. Read its INSTALL.md and verify SHA256SUMS against the inner 7z. Retain the generated login password privately.
+2. In Hekate, prepare FAT32 (at least 16 GiB) and Linux (at least 16 GiB; 32 GiB preferred). Extract the inner archive to the FAT root.
+3. Run the supplied read-only SD verifier on the staged FAT files. Review extra INIs or stale installer chunks before proceeding.
+4. In Hekate select **Tools → Partition SD Card → Flash Linux**, then **More Configs → VORTEX NX (Mariko) TEST**.
+5. Log in as **kali** using the artifact's generated password. Change it with `passwd` and collect the first-boot audit.
 
-Ubuntu (GNOME) images are created starting with the official raspberry pi preinstalled image files.<br />
-The ubuntu jammy version used is https://old-releases.ubuntu.com/releases/22.04/ubuntu-22.04.3-preinstalled-desktop-arm64+raspi.img.xz<br />
-The ubuntu noble version used is https://cdimage.ubuntu.com/releases/noble/release/ubuntu-24.04-preinstalled-desktop-arm64+raspi.img.xz<br />
-Download the corresponding image to the folder `files/rootfs/jammy` or `files/rootfs/noble` and decompress the img.xz so you have an img
+```bash
+sudo mariko-audit
+vortex-status
+sudo mariko-wifi
+sudo mariko-ssh setup
+```
 
-the script to build the `7z` image archive can be run as such:
-`./scripts/apply.sh kde-noble` where possible input is  `gnome-jammy` `gnome-noble` `kde-noble` and `unity-noble`<br />
-the script operates in the `output` folder of the root folder of this repo and that is where you will find the `7z` image archive when completed
+Check charging, thermal/fan behavior and graphics readiness before manually launching the desktop as kali:
+
+```bash
+vortex-kms-check
+vortex-gpu-probe
+mariko-desktop
+```
+
+[Full legacy TEST installation, checks and recovery](kalios/docs/MARIKO-INSTALL.md). The separate L4S developer candidate uses SWR-KALI and a different boot chain. [L4S build/install method](kalios/docs/INSTALL.md). Never mix profiles.
+
+## Engineering status
+
+| Verified in software / CI | Requires Switch V2 evidence |
+|---|---|
+| Source validation and ARM64 build | Three cold boots and orderly shutdowns |
+| ATF, U-Boot and kernel compilation | Power, fan, thermal and charging behavior |
+| Matched module ABI, boot profiles and ext4 | Wi-Fi firmware binding and persistent reconnection |
+| Non-root D-Bus, packaged seatd path and installed-file checks | DRM/KMS, EGL and GBM, LineXinBar, input |
+| Split payload checksum and archive test | Audio, Bluetooth, Joy-Con, HDMI, dock, suspend |
+
+The legacy kernel is old, and current Kali services may require newer kernel interfaces. The NVIDIA render-oriented legacy driver does not prove a standard display path. The default desktop uses native Kali libraries; the isolated vendor EGL test is optional. No overclocking or automatic graphical startup is enabled.
+
+## Development
+
+- [Build guide](kalios/README.md) · [Architecture](kalios/docs/FRAMEWORK.md) · [BSP](kalios/docs/BSP.md)
+- [Regression register](kalios/docs/MARIKO-REGRESSIONS.md) · [Roadmap](kalios/docs/ROADMAP.md) · [Status](kalios/docs/STATUS.md)
+- [Ubuntu/Switchroot compatibility audit](kalios/docs/UBUNTU-PARITY.md) · [Legacy TEST integration](kalios/docs/LEGACY-TEST.md)
+- [Upstream instructions (reference only)](kalios/docs/branding/UPSTREAM-README.md)
+
+## Credits
+
+Independent project, not an official Nintendo, Kali or Switchroot release. Forked from [theofficialgman/l4t-image-buildscripts](https://github.com/theofficialgman/l4t-image-buildscripts). Thanks to Switchroot, Linux4Switch, Kali Linux, OffSec, Hekate, NVIDIA, Debian, Ubuntu and all upstream contributors. [Attribution and licensing](kalios/docs/branding/NOTICE.md).
