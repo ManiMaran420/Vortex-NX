@@ -25,3 +25,11 @@ Scope: legacy desktop TEST, public baseline 71fff47, private assembly 50655c6, r
 5. Associate failures with exact logs and revision. Add a regression for each confirmed defect before another promotion. No production qualification until physical evidence is reviewed.
 
 Upstream kernel requirements: https://github.com/systemd/systemd/blob/v262/README . Kernel backports may affect individual features. The version gap alone does not establish a crash.
+
+## Follow-up evidence
+
+- The earlier OpenSSH policy check misread the case of effective configuration keys. Current tests validate case-insensitive keys, exact values and duplicates. Prior FFmpeg 9.0 bindings also lacked enum variants required by the Kali headers. The successful package build used ffmpeg-next 9.1.0 and ffmpeg-sys-next 9.1.1.
+- The previous hard-coded /usr/bin/seatd guard silently skipped the installed /usr/sbin/seatd. The private image now resolves seatd from trusted system directories, executes its version check, and verifies that the normal user can query system D-Bus. On a clean /run the bus directory is 0755 and supervisor state stays 0700. Neither check proves a target graphics session.
+- The earlier IMU mismatch was followed by ST LSM6 detection. The earlier PCIe enumeration does not prove a live Wi-Fi interface. Confirm binding and firmware before editing the sensor tree or radio settings. Keep the historical display and thermal warnings open.
+- [Pinned NVIDIA driver](https://github.com/CTCaer/switch-l4t-kernel-nvidia/blob/76e6d48970b451c242c20f298b8d63027836bb0b/drivers/gpu/drm/tegra_udrm/tegra_udrm_drv.c) defaults its modeset parameter off and advertises DRIVER_RENDER. Standard KMS support must be demonstrated separately. Do not assume changing this parameter supplies missing display support. Query CRTCs, connectors and connected outputs before testing LineXinBar. Check device access, GBM and EGL separately.
+- The SD checker compares the trusted manifest against FAT before flashing. Its coverage excludes the running Hekate version, partition map, existing filesystem health and any changes after verification.

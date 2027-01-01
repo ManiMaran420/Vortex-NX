@@ -23,8 +23,11 @@
 
 ## P2 — LineXinBar
 - [x] Remove XFCE from active package profile and add explicit LineXinBar staging contract.
-- [ ] Rebuild compositor and desktop from pinned source on Kali ARM64; verify FFmpeg and Rust dependency lock.
-- [ ] Build approved ARM64 package bundle, integrate, verify EGL/GBM/DRM, libinput, seat and D-Bus.
+- [x] Compile the pinned LineXinBar packages with the FFmpeg compatibility update and verify their hashes at image assembly.
+- [x] Check the actual seatd binary path and system D-Bus access as kali in a disposable ARM64 build namespace.
+- [x] Verify the packaged ramdisk and staged service contents after ext4 creation.
+- [ ] Obtain KMS resources and a connected display, confirm GBM allocation and EGL rendering under the unprivileged user. Preserve CLI fallback.
+- [ ] Verify libinput, seat and D-Bus on the Switch through a full session and return to tty.
 - [ ] Manual graphical launch, frontend API integration; default graphical login only after hardware gates.
 
 ## P3 — TEST and release
