@@ -12,3 +12,4 @@ kmod
 less
 nano
 busybox-static
+python3

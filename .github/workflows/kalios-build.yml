@@ -6,6 +6,7 @@ on:
       - 'kalios/config/packages-*.txt'
       - 'kalios/config/bsp-lock.tsv'
       - 'kalios/files/kalios-firstboot*'
+      - 'kalios/files/vortex-status'
       - 'kalios/scripts/build-rootfs.sh'
       - 'kalios/scripts/install-deps.sh'
       - 'kalios/scripts/fetch-bsp.sh'
@@ -17,9 +18,9 @@ on:
     inputs:
       profile:
         type: choice
-        description: Userspace profile
+        description: Console base only; desktop requires reviewed local LineXinBar bundle
         default: base
-        options: [base, desktop]
+        options: [base]
       audit_bsp:
         type: boolean
         description: Fetch pinned Switchroot BSP packages, inspect contents and attempt candidate layout validation (no binary upload)

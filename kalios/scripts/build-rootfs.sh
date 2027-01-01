@@ -6,6 +6,10 @@ export LC_ALL=C
 repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 profile="${1:-base}"
 case "$profile" in base|desktop) ;; *) echo 'Usage: sudo scripts/build-rootfs.sh [base|desktop]' >&2; exit 2 ;; esac
+if [[ "$profile" == desktop ]]; then
+  : "${VORTEX_LXB_DIR:?Desktop requires a reviewed LineXinBar package bundle}"
+  : "${VORTEX_LXB_MANIFEST_SHA256:?Desktop requires independently verified manifest digest}"
+fi
 (( EUID == 0 )) || { echo 'Root required for chroot.' >&2; exit 1; }
 # Always isolate mounts from the host.
 if [[ "${KALIOS_PRIVATE_MOUNTS:-}" != 1 ]]; then
@@ -93,14 +97,39 @@ if [[ "$profile" == desktop ]]; then
 fi
 retry chroot "$rootfs" apt-get -o Acquire::Retries=3 update
 retry chroot "$rootfs" env DEBIAN_FRONTEND=noninteractive apt-get -y --no-install-recommends install "${packages[@]}"
+# Install the Vortex read-only backend for both profiles.
+install -D -m 755 "$repo/files/vortex-status" "$rootfs/usr/local/bin/vortex-status"
+if [[ "$profile" == desktop ]]; then
+  bundle="$(realpath -e "$VORTEX_LXB_DIR")"
+  [[ "$VORTEX_LXB_MANIFEST_SHA256" =~ ^[0-9a-f]{64}$ ]]
+  printf '%s  %s\n' "$VORTEX_LXB_MANIFEST_SHA256" "$bundle/SHA256SUMS" | sha256sum --strict -c -
+  install -d "$rootfs/tmp/vortex-lxb"
+  for package in lxb-compositor lxb-desktop; do
+    mapfile -t found < <(find "$bundle" -maxdepth 1 -type f -name "${package}_*_arm64.deb")
+    [[ ${#found[@]} == 1 ]]
+    file="${found[0]}"
+    name="${file##*/}"
+    [[ "$name" =~ ^[A-Za-z0-9._+~-]+\.deb$ ]]
+    hash="$(sha256sum "$file" | cut -d' ' -f1)"
+    # Match the exact trusted manifest entry; do not execute or follow arbitrary paths in it.
+    grep -Fxq "$hash  ./$name" "$bundle/SHA256SUMS" || grep -Fxq "$hash  $name" "$bundle/SHA256SUMS"
+    [[ "$(dpkg-deb -f "$file" Architecture)" == arm64 ]]
+    [[ "$(dpkg-deb -f "$file" Package)" == "$package" ]]
+    install -m0644 "$file" "$rootfs/tmp/vortex-lxb/$package.deb"
+  done
+  chroot "$rootfs" env DEBIAN_FRONTEND=noninteractive apt-get -y --no-install-recommends install /tmp/vortex-lxb/lxb-compositor.deb /tmp/vortex-lxb/lxb-desktop.deb
+  test -x "$rootfs/usr/bin/lxb-session"
+  rm -rf "$rootfs/tmp/vortex-lxb"
+fi
 chroot "$rootfs" systemctl enable NetworkManager.service
-# First boot at a console even for XFCE; graphics are a subsequent milestone.
+# First boot at a console even with LineXinBar; graphics are a subsequent milestone.
 chroot "$rootfs" systemctl set-default multi-user.target
 # No shared default passwords or remote login. Provision a regular user before boot.
 chroot "$rootfs" passwd -l root
 install -D -m 755 "$repo/files/kalios-firstboot" "$rootfs/usr/local/sbin/kalios-firstboot"
 install -D -m 644 "$repo/files/kalios-firstboot.service" "$rootfs/etc/systemd/system/kalios-firstboot.service"
 chroot "$rootfs" systemctl enable kalios-firstboot.service
+[[ $(chroot "$rootfs" dpkg --print-architecture) == arm64 ]]
 chroot "$rootfs" apt-get clean
 rm -f "$rootfs/usr/sbin/policy-rc.d" "$rootfs/usr/bin/qemu-aarch64-static"
 truncate -s 0 "$rootfs/etc/machine-id"
@@ -109,6 +138,7 @@ rm -f "$rootfs/etc/resolv.conf"
 ln -s /run/NetworkManager/resolv.conf "$rootfs/etc/resolv.conf"
 # Do not tar any live mount.
 for (( i=${#mounts[@]}-1; i>=0; i-- )); do umount "${mounts[i]}"; unset "mounts[i]"; done
+grep -qx 'ID=kali' "$rootfs/etc/os-release"
 # Native architecture must be confirmed from rootfs dpkg metadata.
 grep '^Architecture: arm64$' "$rootfs/var/lib/dpkg/status" >/dev/null
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"

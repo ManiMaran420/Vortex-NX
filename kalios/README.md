@@ -1,16 +1,18 @@
-# KaliOS-Switch
+# VORTEX NX — native Kali build
 
 **Experimental native Kali Linux ARM64 port for Nintendo Switch V2 (Mariko / T210B01) with Hekate.**
 
 This is an independent build project, not an official Kali or Switchroot release.
 The initial target is a separate microSD ext4 partition, with the original Nintendo OS, existing Atmosphère/Hekate configuration and emuMMC left intact.
 
+[Engineering framework](docs/FRAMEWORK.md) · [Roadmap](docs/ROADMAP.md) · [Current status](docs/STATUS.md)
+
 ## Status
 
 | Component | State |
 | --- | --- |
 | Kali Rolling ARM64 rootfs builder | Built successfully on native ARM64 CI |
-| Minimal and XFCE userspace profiles | Implemented; package availability to be checked by build |
+| Minimal and LineXinBar userspace profiles | Base implemented; desktop requires reviewed ARM64 package bundle |
 | GitHub Actions rootfs builds | Successful base rootfs builds and donor BSP check |
 | Separate Hekate L4T boot entry | Implemented using documented keys |
 | Switchroot BSP overlay packaging | Experimental; separately compiles L4S kernel and assembles matching modules and initramfs |
@@ -28,7 +30,7 @@ The initial target is a separate microSD ext4 partition, with the original Ninte
 ```text
 Kali signed ARM64 package repository
   -> isolated debootstrap
-  -> base / XFCE rootfs archive + package manifest + SHA256SUMS
+  -> base / LineXinBar rootfs archive + package manifest + SHA256SUMS
   -> reviewed Switchroot Mariko BSP (user-supplied)
   -> experimental rootfs and FAT32 SD files
   -> separate Hekate KaliOS entry -> L4T loader -> ATF/U-Boot
@@ -47,7 +49,7 @@ bash tests/check.sh
 sudo bash scripts/build-rootfs.sh base
 ```
 
-For XFCE, replace `base` with `desktop`. The base profile is the first boot target; add the desktop only after console boot works. The scripts use the official Kali archive signing key, fail closed on missing signatures, and never write a block device. Rolling package versions change over time; the package manifest provides build traceability, not bit-for-bit reproducibility.
+For LineXinBar, follow [the desktop integration contract](frontend/README.md) before selecting `desktop`; the CI default is base. The base profile is the first boot target; add the desktop only after console boot works. The scripts use the official Kali archive signing key, fail closed on missing signatures, and never write a block device. Rolling package versions change over time; the package manifest provides build traceability, not bit-for-bit reproducibility.
 
 WSL2 must support private mount namespaces and registered ARM64 binfmt (QEMU). If these fail, use an Ubuntu VM or a native ARM64 runner. The GitHub Actions workflow can build the rootfs on a native ARM64 runner, subject to your account's runner availability. Start it manually from **Actions → Build Kali ARM64 rootfs**.
 

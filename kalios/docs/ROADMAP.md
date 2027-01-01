@@ -1,27 +1,32 @@
-# Roadmap
+# VORTEX NX roadmap
 
-## Phase 0 — independently verifiable build
-- [x] Project layout, minimal/XFCE profiles and Hekate entry
-- [x] Archive signing-key verification and build manifest
-- [x] CI workflow and static tests
-- [ ] Successful native ARM64 userspace build in CI
+## P0 — source, packaging and recovery
+- [x] Canonical project identity and layer framework.
+- [x] Signed native ARM64 Kali rootfs and source validation CI demonstrated.
+- [x] L4S kernel compile and experimental Hekate archive assembly demonstrated in CI.
+- [ ] Pin every BSP revision and builder toolchain, inventory firmware origin/license/checksum, reproduce outputs.
+- [ ] Independently rebuild/verify Hekate, ATF, U-Boot and board-specific boot script.
+- [ ] Validate exact kernel/DT/module/firmware compatibility, initramfs and root handoff on a spare SD.
+- [ ] Audit current Kali kernel ABI (modern systemd vs backported L4S); retain working BusyBox recovery until equivalent behavior is proven.
+- [ ] Investigate historical watchdog, display and thermal warnings, FAT/ext4 consistency; never disable protection.
 
-## Phase 1 — first boot on the Mariko V2
-- [ ] Pin exact donor L4T source versions and record license information
-- [ ] Inventory tested donor kernel config, firmware, modules, bootstack and DTBs
-- [ ] Resolve donor initramfs and root partition label handling
-- [ ] Boot Kali console on separate SD (no eMMC)
-- [ ] Check kernel/userspace compatibility; address incompatibilities without disabling security features
+## P1 — drivers and system services
+- [ ] SD, recovery, charging and stock thermal/fan behavior.
+- [ ] Wi-Fi driver/firmware binding, persistent association and IP/DNS over reboot, USB Ethernet.
+- [ ] SSH explicitly enabled locally with a unique user/key; root login prohibited.
+- [ ] GPU/display/HDMI, touchscreen, Joy-Con, Bluetooth, audio, sensors, dock, suspend (last).
+- [x] Read-only local status API prototype and unit tests.
+- [ ] Native D-Bus adapters and policy-controlled actions with validation and bounded logs.
 
-## Phase 2 — full handheld usability
-- [ ] Wi-Fi and Bluetooth/Joy-Con
-- [ ] Touch and display
-- [ ] Audio, dock, USB and charging
-- [ ] Stock-clock thermals and suspend/resume
-- [ ] XFCE, on-screen keyboard, GPU acceleration if compatible
+## P2 — LineXinBar
+- [x] Remove XFCE from active package profile and add explicit LineXinBar staging contract.
+- [ ] Rebuild compositor and desktop from pinned source on Kali ARM64; verify FFmpeg and Rust dependency lock.
+- [ ] Build approved ARM64 package bundle, integrate, verify EGL/GBM/DRM, libinput, seat and D-Bus.
+- [ ] Manual graphical launch, frontend API integration; default graphical login only after hardware gates.
 
-## Phase 3 — distribution
-- [ ] Test Kali upgrades without breaking pinned BSP
-- [ ] Rebuild and pin component source revisions
-- [ ] License review and release checksums
-- [ ] Reproducible Hekate-installable image for dedicated blank SD, only after hardware validation
+## P3 — TEST and release
+- [ ] Verify deterministic manifests, signed archive/checksums, test clean boot/shutdown and rollback; SD-only.
+- [ ] Publish permitted artifacts only after license and hardware evidence review.
+- [ ] Stable release only after all blocking hardware and security gates pass.
+
+See [STATUS](STATUS.md) for precise evidence and [FRAMEWORK](FRAMEWORK.md) for layer contracts.

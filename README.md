@@ -4,29 +4,19 @@
 
 # VORTEX NX
 
-**BREAK THE BOUNDARIES.**
+**BREAK THE BOUNDARIES.** Canonical native Kali Linux ARM64 engineering project for Nintendo Switch V2 (Mariko / T210B01). Vortex OS is the former project name, not a second operating system.
 
-Independent experimental Kali ARM64 development for Nintendo Switch V2 (Mariko). Native Linux, SD-only and hardware validation first.
+Independent experimental port: Kali userspace, Switch-specific Hekate/ATF/U-Boot/BSP, native services, Vortex local API and intended LineXinBar Wayland desktop. **No XFCE, no Ubuntu userspace, no internal eMMC writes.**
 
-**A fork of [theofficialgman/l4t-image-buildscripts](https://github.com/theofficialgman/l4t-image-buildscripts). Special thanks to theofficialgman, Switchroot, Linux4Switch, Kali Linux, OffSec, Hekate and every upstream contributor.**
+[Engineering framework](kalios/docs/FRAMEWORK.md) · [Roadmap](kalios/docs/ROADMAP.md) · [Current status](kalios/docs/STATUS.md) · [Build guide](kalios/README.md) · [Hardware testing](kalios/docs/INSTALL.md) · [Attribution](kalios/docs/branding/NOTICE.md)
 
-[Identity](kalios/docs/branding/BRAND.md) · [Architecture](kalios/docs/branding/ARCHITECTURE.md) · [Roadmap](kalios/docs/branding/ROADMAP.md) · [Contributing](kalios/docs/branding/CONTRIBUTING.md) · [Attribution](kalios/docs/branding/NOTICE.md)
+Existing `kalios/` paths, `SWR-KALI` label and Hekate entry are intentionally retained until the complete boot chain is validated. Legacy Ubuntu scripts are upstream reference only. The previous working console, Linux4Switch kernel candidate and desktop build evidence are separate milestones, not proof of an integrated VORTEX NX boot. Do not flash a rootfs-only artifact.
 
-**Original project and upstream instructions follow unchanged.**
-
-# KaliOS-Switch — Mariko / Hekate
-
-Native Kali ARM64 development fork. The new, independent build pipeline lives in [`kalios/`](kalios/README.md).
-
-- [Kali build instructions](kalios/README.md)
-- [Switchroot BSP audit and integration](kalios/docs/UPSTREAM-INTEGRATION.md)
-- [Hardware test and installation procedure](kalios/docs/INSTALL.md)
-- [Roadmap](kalios/docs/ROADMAP.md)
-- [Automated ARM64 build](../../actions/workflows/kalios-build.yml)
-
-**Development status:** experimental. The Kali rootfs builder, pinned BSP extraction, Hekate configuration and local split-image tooling are implemented; successful CI and hardware boot remain to be verified. No eMMC/NAND flashing. The original Ubuntu build is retained below.
+**A fork of [theofficialgman/l4t-image-buildscripts](https://github.com/theofficialgman/l4t-image-buildscripts). Thanks to theofficialgman, Switchroot, Linux4Switch, Kali Linux, OffSec, Hekate and every upstream contributor.**
 
 ---
+
+## Original upstream instructions (reference only)
 
 # l4t-image-buildscripts
  

@@ -7,6 +7,7 @@ python3 -B tests/test_bsp.py
 python3 -B tests/test_upstream.py
 python3 -B tests/test_compat.py
 python3 -B tests/test_assemble.py
+python3 -B tests/test_status.py
 python3 -B - <<'PY'
 from configparser import ConfigParser
 p=ConfigParser(interpolation=None)

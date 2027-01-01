@@ -1,3 +1,11 @@
-kali-desktop-xfce
-lightdm
-network-manager-gnome
+# LineXinBar runtime support; the compositor/desktop are staged from an approved ARM64 bundle.
+seatd
+udev
+dbus-x11
+libgbm1
+libegl1
+libgl1-mesa-dri
+libinput-tools
+xwayland
+pipewire
+wireplumber
