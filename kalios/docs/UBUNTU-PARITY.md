@@ -1,0 +1,6 @@
+# Ubuntu parity integration
+Use verified package data, not an Ubuntu rootfs or Ubuntu apt sources. The immutable inventory maps the upstream Noble package index's inconsistent pool/noble/main paths to actual repository paths while retaining the index's original SHA256. The legacy TEST image remains unchanged until reviewed integration. Public CI uploads only package metadata and textual file/ELF inventory; never vendor binaries.
+ 
+P0: select matching R32.3.1 vendor libraries, isolate from Kali loader defaults and verify ELF dependency closure; ensure the legacy device manager has a working runtime handshake before LineXinBar. P1: integrate board ALSA UCM data, PipeWire/WirePlumber user supervision, Bluetooth and controller services behind explicit enablement, inspect passive input rules and dock/power scripts before any privileged execution. Current legacy 4.9 is not upstream-supported by systemd 262; don't claim it is fixed by compilation. No clock, thermal, charging or internal-storage modifications. 
+ 
+Runtime graphics selection requires device-side EGL/GBM and input testing. The donor's proprietary userspace cannot be redistributed in public artifacts. Preserve the existing successful TEST as recovery.

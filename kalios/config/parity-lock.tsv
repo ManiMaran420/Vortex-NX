@@ -1,0 +1,22 @@
+# Immutable upstream snapshot fa7c837fb89a05c7f0cff82a5095b272e1d39997
+# package	version	architecture	sha256	path
+joycond	0.6-1	arm64	efe658dc4b27e88bf7867e1a9cc43607da708408d49057b92aa7e277b7825ce6	pool/main/j/joycond/joycond_0.6-1_arm64.deb
+libffi6	3.2.1-4	arm64	2cf21a6767c1727e5872ac7d261014b38691331c1e186b602eb136d3b8847737	pool/main/l/libffi/libffi6_3.2.1-4_arm64.deb
+nintendo-switch-meta	1.0-11+24.04	arm64	4629e9a63602f6569947b2b1d4313bd7c6b5e49727776a08aa79be39913c2a3d	pool/noble/n/nintendo-switch-meta/nintendo-switch-meta_1.0-11+24.04_arm64.deb
+nvidia-bsp-32-3	1.0-6	all	f98dcdfc4082afb0ccc9cad8f155dccc013028a9baddeb5a73c2c4511b070b6d	pool/main/n/nvidia-bsp-32-3/nvidia-bsp-32-3_1.0-6_all.deb
+nvidia-l4t-3d-core	32.3.1-20191209225816	arm64	9c49573477bde578e9f06a52f3fa230f2a7a2ad42b592abf9e43e9d04387641f	pool/main/n/nvidia-l4t-3d-core/nvidia-l4t-3d-core_32.3.1-20191209225816_arm64.deb
+nvidia-l4t-ccp-t210ref	32.3.1-20191209225816	arm64	e8ac1999f31d6b0985825f0bb64c0f61f596bd736f6578919fa77e5ef2e9c4db	pool/main/n/nvidia-l4t-ccp-t210ref/nvidia-l4t-ccp-t210ref_32.3.1-20191209225816_arm64.deb
+nvidia-l4t-configs	32.3.1-20191209225816	arm64	50a41c79d857cc3f783835937db735ad72ab107f57299b6ff9aebc43fb044e03	pool/main/n/nvidia-l4t-configs/nvidia-l4t-configs_32.3.1-20191209225816_arm64.deb
+nvidia-l4t-core	32.3.1-20191209225816	arm64	7ce24920c1bf37eea5752967480e68bef637efafd425691ab69ef5b91e208855	pool/main/n/nvidia-l4t-core/nvidia-l4t-core_32.3.1-20191209225816_arm64.deb
+nvidia-l4t-cuda	32.3.1-20191209225816	arm64	7002bb7933ecb17daabff82ab93c49fedd69133dab214331c622faacbb1fb71b	pool/main/n/nvidia-l4t-cuda/nvidia-l4t-cuda_32.3.1-20191209225816_arm64.deb
+nvidia-l4t-init	32.3.1-20191209225816	arm64	32ece6e59223974dfa76d04333d5d163cc1061838df95137a05bbb539430633e	pool/main/n/nvidia-l4t-init/nvidia-l4t-init_32.3.1-20191209225816_arm64.deb
+nvidia-l4t-multimedia	32.3.1-20191209225816	arm64	24134f24c78923148836ddbbace404044ec8fa00fac141564b9c56031dc75c5b	pool/main/n/nvidia-l4t-multimedia/nvidia-l4t-multimedia_32.3.1-20191209225816_arm64.deb
+nvidia-l4t-multimedia-utils	32.3.1-20191209225816	arm64	2906b16087913a3b72bc7a0b341de62bdc49ee3be88e9715c009676a90292fa1	pool/main/n/nvidia-l4t-multimedia-utils/nvidia-l4t-multimedia-utils_32.3.1-20191209225816_arm64.deb
+nvidia-l4t-wayland	32.3.1-20191209225816	arm64	d0cb89928cc516f49c28bb731ea732538454ca3dfbbae7e78da7be70b096b23c	pool/main/n/nvidia-l4t-wayland/nvidia-l4t-wayland_32.3.1-20191209225816_arm64.deb
+nvidia-l4t-x11	32.3.1-20191209225816	arm64	83a3d858ad9ec4099ef168e0af55d8263d5859efc10f8dbe8fbffd78a46a53dc	pool/main/n/nvidia-l4t-x11/nvidia-l4t-x11_32.3.1-20191209225816_arm64.deb
+switch-alsa-ucm2	1.0-1+24.04	all	0684c6561395e06dd4422839a2062f1b46d5475a676cc038e79242c151741cd2	pool/noble/s/switch-alsa-ucm2/switch-alsa-ucm2_1.0-1+24.04_all.deb
+switch-dock-handler	3.0-2	all	68b01354e9f61b788db9ad5aec210f2e623ce77cf259beda6ec484df40ee9797	pool/main/s/switch-dock-handler/switch-dock-handler_3.0-2_all.deb
+switch-joystick-mouse	1.2-1	all	580e21ed0475032e4ac8e11eb08dbbdbff01136c98a62b1e6cce10187c022020	pool/main/s/switch-joystick-mouse/switch-joystick-mouse_1.2-1_all.deb
+switch-l4t-configs	1.5-18+24.04	all	bbd4a46c1cfbef0f93c1fb88c92c7b98d61d21bdaf2ed955b514fe1898a4acc5	pool/noble/s/switch-l4t-configs/switch-l4t-configs_1.5-18+24.04_all.deb
+switch-touch-rules	2.0	all	ed3cfa7d8d807b35ddbe8e6c3370d633bc8ad0c8cc41e48cba0a26d5bd5069d3	pool/main/s/switch-touch-rules/switch-touch-rules_2.0_all.deb
+vk-layer-tegra-dc-present	1.0-0	arm64	a6838f3c1b4bc5392e7e0a51d3fd292c78e2f07f00825b6c988ee24b97dd549f	pool/main/v/vk-layer-tegra-dc-present/vk-layer-tegra-dc-present_1.0-0_arm64.deb

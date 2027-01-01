@@ -1,0 +1,28 @@
+name: Switchroot Ubuntu parity data audit
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'kalios/config/parity-lock.tsv'
+      - 'kalios/scripts/audit-parity.sh'
+      - '.github/workflows/kalios-parity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y binutils
+      - name: Inventory pinned vendor package data
+        run: bash kalios/scripts/audit-parity.sh "${{ runner.temp }}/vortex-parity"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vortex-parity-text-audit
+          path: ${{ runner.temp }}/vortex-parity/report/*.txt
+          if-no-files-found: error
+          retention-days: 14
