@@ -10,6 +10,7 @@ python3 -B tests/test_assemble.py
 python3 -B tests/test_status.py
 python3 -B tests/test_status_ui.py
 python3 -B tests/test_legacy.py
+python3 -B tests/test_parity.py
 python3 -B - <<'PY'
 from configparser import ConfigParser
 p=ConfigParser(interpolation=None)
