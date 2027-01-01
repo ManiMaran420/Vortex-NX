@@ -2,7 +2,7 @@
   <img src="kalios/docs/branding/banner.svg" alt="VORTEX NX — Break the Boundaries." width="720">
   <h1>VORTEX NX</h1>
   <p><b>Native Kali Linux for Nintendo Switch V2 · Mariko / T210B01</b></p>
-  <p><a href="kalios/docs/MARIKO-INSTALL.md">Install TEST</a> · <a href="docs/index.html">Interactive desktop preview</a> · <a href="kalios/docs/STATUS.md">Development status</a> · <a href="kalios/docs/ROADMAP.md">Roadmap</a></p>
+  <p><a href="kalios/docs/MARIKO-INSTALL.md">Install TEST</a> · <a href="https://manimaran420.github.io/Vortex-NX/#preview">Interactive desktop preview</a> · <a href="kalios/docs/STATUS.md">Development status</a> · <a href="kalios/docs/ROADMAP.md">Roadmap</a></p>
 </div>
 
 ## About
@@ -24,9 +24,9 @@ VORTEX NX is an independent experimental ARM64 Kali Linux port for the Nintendo 
 
 ## Interactive desktop experience
 
-The [interactive desktop concept](docs/index.html) is a self-contained HTML preview. Download this HTML file using GitHub's file download button and open it in a browser. Switch between Overview, Connectivity, Hardware, Terminal and About. Toggle simulated Wi-Fi/SSH and explore sample command output. The preview uses fictional values and cannot access or control real hardware. It illustrates the VORTEX NX experience; it is not an exact LineXinBar screenshot.
+[Open the live VORTEX NX website and interactive desktop](https://manimaran420.github.io/Vortex-NX/). The [self-contained HTML source](docs/index.html) can also be downloaded and opened offline. Switch between Overview, Connectivity, Hardware, Terminal and About. Toggle simulated Wi-Fi/SSH and explore sample command output. The preview uses fictional values and cannot access or control real hardware. It illustrates the VORTEX NX experience; it is not an exact LineXinBar screenshot.
 
-If the repository's GitHub Pages hosting is enabled, the same page can be served directly. See [website notes](docs/README.md).
+The website is published through GitHub Pages from `master:/docs`. See [website notes](docs/README.md).
 
 ## Current TEST download
 
