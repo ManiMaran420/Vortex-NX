@@ -31,6 +31,10 @@ def render(data):
     cards = data.get("graphics", {}).get("drm_cards", [])
     lines.extend(["", "GRAPHICS", ", ".join(cards) or "No DRM cards detected",
                   "Device presence does not verify acceleration."])
+    if "session_checks" in data:
+        lines.extend(["", "SESSION"])
+        for key, label in (("dbus_socket", "D-Bus socket"), ("seatd_socket", "seatd socket"), ("udev_ready", "udev readiness")):
+            lines.append(label + (": detected" if data["session_checks"].get(key) else ": unavailable"))
     return "\n".join(lines)
 
 def fetch():

@@ -4,9 +4,11 @@
 
 # VORTEX NX
 
+[Mariko TEST regression register and validation workflow](kalios/docs/MARIKO-REGRESSIONS.md)
+
 **BREAK THE BOUNDARIES.** Canonical native Kali Linux ARM64 engineering project for Nintendo Switch V2 (Mariko / T210B01). Vortex OS is the former project name, not a second operating system.
 
-Independent experimental port: Kali userspace, Switch-specific Hekate/ATF/U-Boot/BSP, native services, Vortex local API and intended LineXinBar Wayland desktop. **No XFCE, no Ubuntu userspace, no internal eMMC writes.**
+Independent experimental port: Kali userspace, Switch-specific Hekate/ATF/U-Boot/BSP, native services, Vortex local API and intended LineXinBar Wayland desktop. **Kali ARM64, no XFCE.** The legacy TEST reuses Switchroot boot components and isolated vendor libraries. Use a spare microSD only.
 
 [Engineering framework](kalios/docs/FRAMEWORK.md) · [Roadmap](kalios/docs/ROADMAP.md) · [Current status](kalios/docs/STATUS.md) · [Build guide](kalios/README.md) · [Hardware testing](kalios/docs/INSTALL.md) · [Attribution](kalios/docs/branding/NOTICE.md)
 
@@ -19,7 +21,7 @@ Existing `kalios/` paths, `SWR-KALI` label and Hekate entry are intentionally re
 ## Original upstream instructions (reference only)
 
 # l4t-image-buildscripts
- 
+
 This repo contains the buildscripts used to create Switchroot L4T Ubuntu Noble and Jammy images.
 
 There are two steps to creating the images. First you need a clean ubuntu rootfs. Ubuntu (GNOME) ARM64 images for the Raspberry Pi from Ubuntu are available and are used instead of creating a ubuntu rootfs from scratch. Kubuntu and Ubuntu-Unity ARM64 rootfs do not exist and must be created from scratch. Next you create a hekate installable `7z` image with the custom switchroot packages added to the rootfs. The following are instructions for running two scripts that automate these processes.

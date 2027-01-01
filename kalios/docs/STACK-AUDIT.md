@@ -1,5 +1,8 @@
 # Stack audit — 2027-01-01
 
+[Mariko regression register, release workflow and hardware acceptance](MARIKO-REGRESSIONS.md)
+
+
 **No production or hardware-qualified image has been established.** The corrected private legacy desktop TEST assembly now passed offline filesystem creation, metadata test, reconstructed 8 GiB SHA256 and artifact upload. The earlier failed/corrupt desktop artifacts remain rejected. The corrected artifact is a spare-SD TEST candidate, not physical boot evidence. The enhanced assembly has since passed the per-module ABI and exact boot-profile gate, plus the same offline filesystem and checksum checks. Physical boot is still pending.
 
 ## Findings and closure criteria

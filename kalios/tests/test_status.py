@@ -12,6 +12,16 @@ class Status(unittest.TestCase):
             data = snapshot(Path(d), "fake")
             self.assertEqual(data["api_version"], 1)
             self.assertEqual(data["thermal"], [])
+    def test_session(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d, patch.object(Path, "is_socket", lambda p: p.name == "io.systemd.Udev"):
+            r = Path(d)
+            (r/"run/udev").mkdir(parents=True)
+            (r/"run/vortex").mkdir()
+            self.assertFalse(snapshot(r)["session_checks"]["udev_ready"])
+            (r/"run/vortex/udev.ready").touch()
+            self.assertTrue(snapshot(r)["session_checks"]["udev_ready"])
+            self.assertFalse(snapshot(r)["session_checks"]["dbus_socket"])
     def test_devices(self):
         with tempfile.TemporaryDirectory() as d:
             r = Path(d)

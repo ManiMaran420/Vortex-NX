@@ -16,6 +16,12 @@ def paths(root, pattern):
     except OSError:
         return []
 
+def socket_present(path):
+    try:
+        return path.is_socket()
+    except OSError:
+        return False
+
 def snapshot(root=Path("/"), release=None):
     root = Path(root)
     sys = root / "sys"
@@ -30,7 +36,12 @@ def snapshot(root=Path("/"), release=None):
                for p in paths(sys / "class/net", "*") if p.name != "lo"]
     power = [{"name": p.name, "type": read(p / "type"), "status": read(p / "status"),
               "capacity": read(p / "capacity")} for p in paths(sys / "class/power_supply", "*")]
-    return {"api_version": 1, "kernel_release": release or platform.release(),
+    runtime = root / "run"
+    checks = {"dbus_socket": socket_present(runtime / "dbus/system_bus_socket"),
+              "seatd_socket": socket_present(runtime / "seatd.sock"),
+              "udev_ready": (runtime / "vortex/udev.ready").is_file() and
+                  any(socket_present(runtime / "udev" / x) for x in ("control", "io.systemd.Udev"))}
+    return {"session_checks": checks, "api_version": 1, "kernel_release": release or platform.release(),
             "network": network, "thermal": thermal, "power": power,
             "graphics": {"drm_cards": [p.name for p in paths(root / "dev/dri", "card*") if p.name[4:].isdigit()]},
             "note": "Observed interfaces only; presence is not hardware validation"}

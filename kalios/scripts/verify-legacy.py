@@ -6,7 +6,6 @@ import gzip
 import hashlib
 import json
 import lzma
-import re
 from pathlib import Path, PurePosixPath
 import struct
 import subprocess
@@ -26,6 +25,8 @@ def verify_boot(fat):
     result = {}
     for name in ("kali-console", "kali-native-v2"):
         ini = fat / "bootloader" / "ini" / (name + ".ini")
+        if ini.is_symlink() or not ini.resolve().is_relative_to(fat):
+            raise ValueError("Invalid launch profile path")
         cfg = configparser.ConfigParser(interpolation=None, strict=True)
         with ini.open(encoding="utf-8") as f:
             cfg.read_file(f)
@@ -37,7 +38,7 @@ def verify_boot(fat):
         result[name] = {}
         for asset in ASSETS:
             f = fat / "switchroot" / name / asset
-            if not f.is_file() or f.is_symlink() or f.stat().st_size == 0:
+            if not f.resolve().is_relative_to(fat) or not f.is_file() or f.is_symlink() or f.stat().st_size == 0:
                 raise ValueError(f"Missing/invalid boot asset: {name}/{asset}")
             result[name][asset] = digest(f)
     for asset in ASSETS[:-1]:
@@ -45,11 +46,12 @@ def verify_boot(fat):
             raise ValueError(f"Primary/recovery boot component differs: {asset}")
     if result["kali-console"]["initramfs"] == result["kali-native-v2"]["initramfs"]:
         raise ValueError("Primary and recovery must retain separate initramfs")
-    for ini in (fat / "bootloader/ini").glob("*.ini"):
-        if ini.name not in ("kali-console.ini", "kali-native-v2.ini") and re.search(r"(?m)^\\s*l4t\\s*=\\s*1\\s*$", ini.read_text(encoding="utf-8")):
-            raise ValueError(f"Unreviewed L4T boot entry still active: {ini.name}")
-    if (fat / "bootloader/ini/Kali-Mariko.ini").exists():
-        raise ValueError("Unreviewed donor boot entry still active")
+    # The generated payload owns exactly two entries. Do not try to emulate
+    # Hekate's parser or overlook FAT case variants. This checks staging only.
+    active = {p.name for p in (fat / "bootloader/ini").iterdir()
+              if p.name.casefold().endswith(".ini")}
+    if active != {"kali-console.ini", "kali-native-v2.ini"}:
+        raise ValueError(f"Unexpected launch profiles: {sorted(active)}")
     return {"profile": "legacy-mariko", "root_label": "SWR-JAM", "assets": result}
 
 def safe_module(directory, name):
@@ -87,6 +89,8 @@ def verify_modules(root, release, magic=module_magic, arch=module_arch):
     if not directory.is_relative_to(root) or not directory.is_dir():
         raise ValueError("Missing or escaped modules directory")
     dep = directory / "modules.dep"
+    if dep.is_symlink() or not dep.is_file():
+        raise ValueError("Missing or linked module index")
     modules = {}
     for line in dep.read_text().splitlines():
         if not line.strip(): continue

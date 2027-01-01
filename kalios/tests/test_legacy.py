@@ -33,6 +33,19 @@ class LegacyContract(unittest.TestCase):
         self.boot()
         (self.root / "bootloader/ini/Kali-Mariko.ini").touch()
         with self.assertRaises(ValueError): C["verify_boot"](self.root)
+    def test_unreviewed_profiles(self):
+        self.boot()
+        for name in ("extra.ini", "extra.INI", "KALI-CONSOLE.Ini"):
+            f = self.root / "bootloader/ini" / name
+            f.write_text("[ALT]\nl4t=1\nemmc=1\n")
+            with self.assertRaises(ValueError): C["verify_boot"](self.root)
+            f.unlink()
+    def test_linked_profile(self):
+        self.boot()
+        p = self.root / "bootloader/ini/kali-console.ini"
+        p.rename(p.with_suffix(".disabled"))
+        p.symlink_to("kali-console.disabled")
+        with self.assertRaises(ValueError): C["verify_boot"](self.root)
     def test_modules(self):
         release = C["RELEASE"]
         directory = self.root / "lib/modules" / release

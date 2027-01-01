@@ -1,5 +1,8 @@
 # VORTEX NX roadmap
 
+[Mariko regression register, release workflow and hardware acceptance](MARIKO-REGRESSIONS.md)
+
+
 ## P0 — source, packaging and recovery
 - [x] Canonical project identity and layer framework.
 - [x] Signed native ARM64 Kali rootfs and source validation CI demonstrated.

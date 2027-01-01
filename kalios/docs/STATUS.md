@@ -1,4 +1,7 @@
 # Engineering status — 2027-01-01
+
+[Mariko regression register, release workflow and hardware acceptance](MARIKO-REGRESSIONS.md)
+
 VORTEX NX is the canonical project. **Experimental, no newly assembled canonical image has been hardware-qualified.**
 
 | Component | Status / evidence |
