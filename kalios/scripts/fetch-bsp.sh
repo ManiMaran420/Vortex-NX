@@ -5,10 +5,10 @@ repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 out="${1:-$repo/inputs/bsp-download}"
 if [[ -e "$out" ]]; then echo "Refusing existing output: $out" >&2; exit 1; fi
 mkdir -p "$out/debs" "$out/extracted"
-base=https://theofficialgman.github.io/l4t-debs
+base=https://raw.githubusercontent.com/theofficialgman/l4t-debs/fa7c837fb89a05c7f0cff82a5095b272e1d39997
 while IFS=$'\t' read -r name version sha path; do
   [[ "$name" == \#* || -z "$name" ]] && continue
-  [[ "$name" =~ ^[a-z0-9-]+$ && "$sha" =~ ^[a-f0-9]{64}$ && "$path" == pool/noble/* && "$path" != *..* ]]
+  [[ "$name" =~ ^[a-z0-9-]+$ && "$sha" =~ ^[a-f0-9]{64}$ && ( "$path" == pool/noble/* || "$path" == pool/main/* ) && "$path" != *..* ]]
   file="$out/debs/$name.deb"
   curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' --tlsv1.2 -o "$file" "$base/$path"
   printf '%s  %s\n' "$sha" "$file" | sha256sum --strict -c -

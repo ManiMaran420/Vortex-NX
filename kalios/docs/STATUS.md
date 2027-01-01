@@ -13,6 +13,6 @@ VORTEX NX is the canonical project. **Experimental, no newly assembled canonical
 | Hardware | Wi-Fi, GPU, touch, charging, audio, Joy-Con, dock, thermal/fan, suspend, watchdog and clean shutdown not yet qualified |
 | Backend/API | read-only prototype integrated into source builder; CI/runtime results pending |
 | Frontend | LineXinBar compiled in previous separate development; canonical source build and live Wayland validation pending |
-| New complete OS | NOT BUILT/NOT RELEASED as part of this framework update |
+| Legacy TEST integration | Assembly requested using already compiled matching 4.9 boot chain, console recovery and ARM64 LineXinBar packages; completion and hardware validation remain pending. |
 
 Do not treat successful compilation, package inventory or filesystem assembly as a physical Switch boot. No production release or eMMC installation.
