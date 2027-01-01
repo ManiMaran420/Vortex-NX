@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=VORTEX NX Status
+Comment=Read-only hardware and network status
+Exec=/usr/local/bin/vortex-status-ui
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;

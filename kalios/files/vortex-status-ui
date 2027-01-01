@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Read-only VORTEX NX status viewer for the LineXinBar application launcher."""
+import json
+import subprocess
+import sys
+
+API = "/usr/local/bin/vortex-status"
+
+def display(value):
+    return "Unavailable" if value is None or value == "" else str(value)
+
+def render(data):
+    if not isinstance(data, dict) or data.get("api_version") != 1:
+        raise ValueError("Unsupported VORTEX status API version")
+    lines = ["Kernel: " + display(data.get("kernel_release")), "", "POWER"]
+    for row in data.get("power", []):
+        capacity = row.get("capacity")
+        lines.append(f'{display(row.get("name"))}: {display(row.get("status"))}'
+                     + (f" — {capacity}%" if capacity is not None else ""))
+    if not data.get("power"): lines.append("No power readings")
+    lines.extend(["", "TEMPERATURE"])
+    for row in data.get("thermal", []):
+        temp = row.get("millidegrees_c")
+        value = f"{temp / 1000:.1f} °C" if isinstance(temp, (int, float)) else "Unavailable"
+        lines.append(f'{display(row.get("type") or row.get("zone"))}: {value}')
+    if not data.get("thermal"): lines.append("No thermal readings")
+    lines.extend(["", "NETWORK"])
+    for row in data.get("network", []):
+        lines.append(f'{display(row.get("interface"))}: {display(row.get("state"))}')
+    if not data.get("network"): lines.append("No network interfaces detected")
+    cards = data.get("graphics", {}).get("drm_cards", [])
+    lines.extend(["", "GRAPHICS", ", ".join(cards) or "No DRM cards detected",
+                  "Device presence does not verify acceleration."])
+    return "\n".join(lines)
+
+def fetch():
+    result = subprocess.run([API], capture_output=True, text=True, timeout=3, check=True)
+    return render(json.loads(result.stdout))
+
+def main():
+    if len(sys.argv) > 1:
+        if sys.argv[1:] != ["--text"]:
+            raise SystemExit("Usage: vortex-status-ui [--text]")
+        print(fetch())
+        return
+    import gi
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import GLib, Gtk
+    window = Gtk.Window(title="VORTEX NX · Hardware status")
+    window.set_default_size(520, 460)
+    window.set_border_width(12)
+    panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    window.add(panel)
+    heading = Gtk.Label(label="Live device readings (read only)")
+    heading.set_xalign(0)
+    panel.pack_start(heading, False, False, 0)
+    scroll = Gtk.ScrolledWindow()
+    text = Gtk.TextView()
+    text.set_editable(False)
+    text.set_cursor_visible(False)
+    text.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
+    scroll.add(text)
+    panel.pack_start(scroll, True, True, 0)
+    def refresh():
+        try:
+            content = fetch()
+        except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
+            content = "Status API unavailable. No hardware status can be confirmed."
+        text.get_buffer().set_text(content)
+        return True
+    button = Gtk.Button(label="Refresh")
+    button.connect("clicked", lambda *_: refresh())
+    panel.pack_start(button, False, False, 0)
+    window.connect("destroy", Gtk.main_quit)
+    refresh()
+    GLib.timeout_add_seconds(5, refresh)
+    window.show_all()
+    Gtk.main()
+
+if __name__ == "__main__":
+    main()

@@ -11,9 +11,9 @@ VORTEX NX is the canonical project. **Experimental, no newly assembled canonical
 | Existing legacy Kali CLI | Owner previously observed BusyBox on 4.9 Mariko in separate test; not VORTEX NX L4S validation |
 | Hekate / ATF / U-Boot | source/reference and packaging exists; source-reproducible stack not qualified end-to-end |
 | Hardware | Wi-Fi, GPU, touch, charging, audio, Joy-Con, dock, thermal/fan, suspend, watchdog and clean shutdown not yet qualified |
-| Backend/API | read-only prototype integrated into source builder; CI/runtime results pending |
-| Frontend | LineXinBar compiled in previous separate development; canonical source build and live Wayland validation pending |
-| Legacy TEST integration | Initial full assembly failed the reconstructed ext4 checksum; earlier build also reported filesystem counter inconsistencies. Do not flash either desktop artifact. A stricter detached-image filesystem check and verified splitter are under CI. |
+| Backend/API | read-only JSON API and versioned GTK status client implemented; device runtime pending |
+| Frontend | LineXinBar compiled in previous separate development; a read-only status application is now registered for the LineXinBar launcher; live Wayland and native panel integration pending |
+| Legacy TEST integration | Initial full assembly failed the reconstructed ext4 checksum; earlier build also reported filesystem counter inconsistencies. Do not flash either desktop artifact. The second attempt stopped on a persistent loop-device association. Offline ext4 assembly is being implemented. |
 
 Do not treat successful compilation, package inventory or filesystem assembly as a physical Switch boot. No production release or eMMC installation.
 

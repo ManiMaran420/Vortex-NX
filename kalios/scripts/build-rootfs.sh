@@ -100,6 +100,10 @@ retry chroot "$rootfs" env DEBIAN_FRONTEND=noninteractive apt-get -y --no-instal
 # Install the Vortex read-only backend for both profiles.
 install -D -m 755 "$repo/files/vortex-status" "$rootfs/usr/local/bin/vortex-status"
 if [[ "$profile" == desktop ]]; then
+  install -D -m 755 "$repo/files/vortex-status-ui" "$rootfs/usr/local/bin/vortex-status-ui"
+  install -D -m 644 "$repo/files/vortex-status.desktop" "$rootfs/usr/share/applications/vortex-status.desktop"
+fi
+if [[ "$profile" == desktop ]]; then
   bundle="$(realpath -e "$VORTEX_LXB_DIR")"
   [[ "$VORTEX_LXB_MANIFEST_SHA256" =~ ^[0-9a-f]{64}$ ]]
   printf '%s  %s\n' "$VORTEX_LXB_MANIFEST_SHA256" "$bundle/SHA256SUMS" | sha256sum --strict -c -
